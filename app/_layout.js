@@ -4,7 +4,7 @@ export default function Layout() {
   return (
     <Stack>
         <Stack.Screen name="index" options={{ headerShown: false }} />
-        <Stack.Screen name="piano" options={{ headerShown: false }} />
+        <Stack.Screen name="tiles" options={{ headerShown: false }} />
     </Stack>
   );
 }

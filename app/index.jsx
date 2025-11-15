@@ -1,16 +1,43 @@
-import { StatusBar } from "expo-status-bar";
-import { Image, StyleSheet, Text, View } from "react-native";
-import { Link } from "expo-router";
+import { Image, StyleSheet, Text, View, Pressable } from "react-native";
+import { Link, useRouter } from "expo-router";
 import logo from "../assets/logo.png";
 
 export default function App() {
+  const router = useRouter();
+
+  const navigateToGame = (difficulty) => {
+    router.push({
+      pathname: "/tiles",
+      params: { difficulty },
+    });
+  };
+
   return (
     <View style={styles.container}>
       <Image source={logo} style={styles.image} />
-      <Text style={styles.title}>Piano Simulator</Text>
-      <Link href={"/piano"} style={[styles.button, styles.buttonText]}>
-        Play
-      </Link>
+      <View style={styles.content}>
+        <Text style={styles.title}>TileSync</Text>
+        <View style={styles.buttonContainer}>
+          <Pressable
+            style={styles.button}
+            onPress={() => navigateToGame("easy")}
+          >
+            <Text style={styles.buttonText}>Easy</Text>
+          </Pressable>
+          <Pressable
+            style={styles.button}
+            onPress={() => navigateToGame("medium")}
+          >
+            <Text style={styles.buttonText}>Medium</Text>
+          </Pressable>
+          <Pressable
+            style={styles.button}
+            onPress={() => navigateToGame("hard")}
+          >
+            <Text style={styles.buttonText}>Hard</Text>
+          </Pressable>
+        </View>
+      </View>
     </View>
   );
 }
@@ -18,44 +45,55 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "rgba(13, 21, 12, 1)",
+    backgroundColor: "rgba(32, 45, 31, 1)",
     alignItems: "center",
     justifyContent: "center",
   },
-  title: {
+  image: {
+    width: "100%",
+    height: "60%",
+    resizeMode: "contain",
     position: "absolute",
+    top: 0,
+  },
+  content: {
+    flex: 1,
+    justifyContent: "flex-end",
+    alignItems: "center",
+    paddingBottom: 200,
+  },
+  title: {
     backgroundColor: "darkgoldenrod",
-    padding: 30,
+    padding: 15,
     borderRadius: 10,
     borderColor: "rgba(233, 207, 80, 1)",
     borderWidth: 2,
     color: "white",
-    fontSize: 32,
+    fontSize: 40,
     fontWeight: "bold",
-    bottom: 650,
     fontFamily: "Futura",
+    marginBottom: 40,
+    textAlign: "center",
+  },
+  buttonContainer: {
+    flexDirection: "row",
+    justifyContent: "space-around",
+    width: "100%",
   },
   button: {
-    position: "absolute",
-    top: 650,
-    width: 100,
-    height: 50,
+    width: 110,
+    height: 60,
     backgroundColor: "darkgoldenrod",
     borderRadius: 8,
     borderColor: "rgba(233, 207, 80, 1)",
     borderWidth: 2,
+    justifyContent: "center",
+    alignItems: "center",
   },
   buttonText: {
-    textAlign: "center",
-    paddingVertical: 7,
     color: "white",
     fontWeight: "bold",
     fontSize: 24,
     fontFamily: "Futura",
-  },
-  image: {
-    width: "100%",
-    height: 500,
-    marginBottom: 15,
   },
 });
